@@ -1,0 +1,264 @@
+{
+  "name": "gymnasium form",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "gymnasium consent form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "What is your Name ?"
+            },
+            {
+              "fieldLabel": "What is your Age ",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Gender",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Male"
+                  },
+                  {
+                    "option": "Female"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Enter valid Email address"
+            },
+            {
+              "fieldLabel": "contact detail",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "\tHealth & Medical Details"
+            },
+            {
+              "fieldLabel": "\tMembership Type",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Monthly "
+                  },
+                  {
+                    "option": "Annually "
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -80,
+        0
+      ],
+      "id": "4a4cd8b0-f02d-4bc4-9e0e-4281b923c07c",
+      "name": "On form submission",
+      "webhookId": "1c590f38-1dae-4542-8883-4a04ad77f67d"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Uf5PZHYRZ1CcUE5jnDIcGCVbncBvh0-GyKgBwC_A1gg",
+          "mode": "list",
+          "cachedResultName": "Muscle GYM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uf5PZHYRZ1CcUE5jnDIcGCVbncBvh0-GyKgBwC_A1gg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uf5PZHYRZ1CcUE5jnDIcGCVbncBvh0-GyKgBwC_A1gg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "What is your Name ?",
+              "displayName": "What is your Name ?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "What is your Age ",
+              "displayName": "What is your Age ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Gender",
+              "displayName": "Gender",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Enter valid Email address",
+              "displayName": "Enter valid Email address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "contact detail",
+              "displayName": "contact detail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "\tHealth & Medical Details",
+              "displayName": "\tHealth & Medical Details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "\tMembership Type",
+              "displayName": "\tMembership Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "submittedAt",
+              "displayName": "submittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "formMode",
+              "displayName": "formMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        144,
+        0
+      ],
+      "id": "ed668c49-28f6-4533-bd4f-c7c42c44c85a",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vI8jYxWlOVHYYc52",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Enter valid Email address'] }}",
+        "subject": "Thank you for registering -muscle gym",
+        "emailType": "text",
+        "message": "=Hi  {{ $json['What is your Name ?'] }}\n\nthank you for your submission We will touch with you shortly.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        336,
+        0
+      ],
+      "id": "5bfef158-7b06-4356-9155-b74fd0d53400",
+      "name": "Send a message",
+      "webhookId": "97ae9a2e-cd11-4740-a940-8f0d5a844efc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "OJ8loY8McALQ81Vr",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "241f8a0b-85e4-42e7-86b5-7952b73232df",
+  "meta": {
+    "instanceId": "6e813749c5b496f1ec94d9ca522e45231b0b40fc4d7f1c56d51cf52be304f633"
+  },
+  "id": "MZb7g5FfWg4GklRfRNnjn",
+  "tags": []
+}
